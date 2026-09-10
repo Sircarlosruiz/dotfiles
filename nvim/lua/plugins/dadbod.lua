@@ -1,6 +1,7 @@
 return {
   {
     "tpope/vim-dadbod",
+    lazy = true,
     init = function()
       -- SQLAlchemy-style URLs (e.g. postgresql+asyncpg://...) use a driver
       -- suffix that dadbod doesn't recognize as an adapter name. Alias them
@@ -13,5 +14,13 @@ return {
         ["sqlite+aiosqlite"] = "sqlite",
       })
     end,
+  },
+  {
+    "kristijanhusak/vim-dadbod-ui",
+    dependencies = { "tpope/vim-dadbod" },
+    cmd = { "DBUI", "DBUIToggle", "DBUIAddConnection", "DBUIFindBuffer" },
+    keys = {
+      { "<leader>D", "<cmd>DBUIToggle<cr>", desc = "Toggle DBUI" },
+    },
   },
 }
