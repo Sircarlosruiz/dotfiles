@@ -1,0 +1,6 @@
+# Ignorado en todos los repos: core.excludesFile apunta a este archivo.
+
+# Ajustes locales de Claude Code y su registro de escrituras.
+**/.claude/settings.local.json
+
+**/.claude/.cc-writes/

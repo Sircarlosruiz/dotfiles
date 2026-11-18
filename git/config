@@ -1,0 +1,6 @@
+# Config de git comun a todas las maquinas. ~/.gitconfig la carga con
+# [include] y se queda con lo que no se versiona: la identidad
+# (user.name / user.email) y las credenciales.
+
+[init]
+	defaultBranch = main
