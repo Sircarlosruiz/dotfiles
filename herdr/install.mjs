@@ -90,7 +90,10 @@ function listFiles(root) {
     const abs = join(root, dir);
     if (!existsSync(abs)) continue;
     for (const name of readdirSync(abs).sort()) {
-      if (!name.startsWith('.') && statSync(join(abs, name)).isFile()) files.push(`${dir}/${name}`);
+      // Sin los *.bak-* que deja este mismo instalador: --capture los traeria al repo.
+      if (!name.startsWith('.') && !name.includes('.bak-') && statSync(join(abs, name)).isFile()) {
+        files.push(`${dir}/${name}`);
+      }
     }
   }
   return files;
