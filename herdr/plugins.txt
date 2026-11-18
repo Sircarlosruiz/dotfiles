@@ -1,0 +1,12 @@
+# Plugins de herdr que instala install.mjs: <id> <origen para `herdr plugin install`>
+# La mayoria solo existen para macOS/Linux; en Windows herdr rechaza esos y sus
+# atajos quedan sin efecto. Plataformas segun el manifiesto de cada plugin.
+
+chmarax.herdr-nvim         ChmaraX/herdr-nvim                       # macos linux windows
+herdr-bar                  jeffarese/herdr-bar                      # macos linux windows
+furkankly.zoetrope         furkankly/zoetrope/herdr-plugin          # macos linux
+herdr-lazygit              crokily/herdr-lazygit                    # macos linux
+slara.tmdview              slara/terminal-markdown-renderer         # macos linux (compila con cargo)
+usagebar                   senna-lang/herdr-agent-usage             # macos linux
+vim-herdr-navigation       paulbkim-dev/vim-herdr-navigation        # macos linux
+shibayu36.equalize-panes   shibayu36/herdr-equalize-panes           # macos linux (perl)
