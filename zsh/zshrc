@@ -86,5 +86,5 @@ fi
 # --- Alias ---------------------------------------------------------------------------
 alias k="kubectl"
 alias dc="docker compose"
-alias la="ls -la ."
-alias sd="npx specsmd@latest install"
+alias la="ls -AF"
+alias sd="npx specsmd@latest dashboard"
