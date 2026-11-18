@@ -1,0 +1,71 @@
+{
+  "permissions": {
+    "defaultMode": "auto"
+  },
+  "model": "opus",
+  "language": "Español",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "xhigh"
+    },
+    "claude-fable-5-1": {
+      "effortLevel": "high"
+    }
+  },
+  "theme": "dark",
+  "tui": "fullscreen",
+  "skillOverrides": {
+    "impeccable": "off",
+    "herdr": "off",
+    "backlog": "off",
+    "pair": "off",
+    "codebase-memory": "off"
+  },
+  "enabledPlugins": {
+    "pyright-lsp@claude-plugins-official": false,
+    "lua-lsp@claude-plugins-official": false,
+    "rust-analyzer-lsp@claude-plugins-official": false,
+    "quick-peek@better-claude": true,
+    "image-preview@better-claude": true,
+    "sub-meter@better-claude": true,
+    "context-meter@better-claude": true,
+    "commit@better-claude": true,
+    "time-machine@better-claude": true,
+    "notion@anthropic-plugin-directory": true,
+    "finance@synced": false,
+    "data@synced": false,
+    "engineering@synced": false
+  },
+  "extraKnownMarketplaces": {
+    "better-claude": {
+      "source": {
+        "source": "github",
+        "repo": "midudev/better-claude"
+      }
+    }
+  },
+  "pluginConfigs": {
+    "quick-peek@better-claude": {
+      "options": {
+        "window": true
+      }
+    },
+    "image-preview@better-claude": {
+      "options": {
+        "window": true
+      }
+    },
+    "sub-meter@better-claude": {
+      "options": {
+        "display": "both",
+        "hideCycleHint": true,
+        "hideInterruptHint": true
+      }
+    },
+    "commit@better-claude": {
+      "options": {
+        "language": "english"
+      }
+    }
+  }
+}
