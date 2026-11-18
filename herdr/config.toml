@@ -294,13 +294,6 @@ type = "plugin_action"
 command = "hhdebb.herdr-radar.settings"
 description = "radar: ajustes"
 
-# --- herdr-sidebar ---
-[[keys.command]]
-key = "prefix+shift+b"
-type = "plugin_action"
-command = "herdr-sidebar.open-sidebar"
-description = "toggle sidebar"
-
 # El bloque de abajo lo escribe herdr-radar (`configure`) y lo vuelve a poner si
 # se borra: se versiona tal cual para que --capture no lo vea como cambio.
 # >>> herdr-radar theme block

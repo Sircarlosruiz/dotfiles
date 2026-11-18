@@ -13,5 +13,4 @@ usagebar                   senna-lang/herdr-agent-usage             # macos linu
 vim-herdr-navigation       paulbkim-dev/vim-herdr-navigation        # macos linux
 shibayu36.equalize-panes   shibayu36/herdr-equalize-panes           # macos linux (perl)
 hhdebb.herdr-radar         hhdebb/herdr-radar                       # macos linux windows (node)
-herdr-sidebar              alexarthurs/herdr-sidebar/plugins/herdr-sidebar  # macos linux windows
 herdr-tsk                  tsk                                      # macos linux (tablero; windows sin atajos)

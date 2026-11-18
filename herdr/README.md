@@ -78,7 +78,6 @@ si los plugins instalados no coinciden con `plugins.txt`, que se edita a mano.
 | `Ctrl+P` | ir a una sesión con fzf, también las de otras máquinas (le quita `Ctrl+P` a los panes) |
 | `prefix+T` / `prefix+A` | tablero de tsk / captura rápida |
 | `prefix+Shift+A` / `prefix+,` | radar: activos ↔ recientes / ajustes |
-| `prefix+Shift+B` | mostrar u ocultar herdr-sidebar |
 
 ## Requisitos
 
@@ -90,8 +89,8 @@ si los plugins instalados no coinciden con `plugins.txt`, que se edita a mano.
 
 ## Windows
 
-Solo `herdr-nvim`, `herdr-bar`, `herdr-radar` y `herdr-sidebar` soportan Windows; herdr rechaza el
-resto y sus atajos quedan sin efecto. Los scripts sí son multiplataforma (`side-files.mjs` busca yazi en la ruta de winget). Esta
+Solo `herdr-nvim`, `herdr-bar` y `herdr-radar` soportan Windows; herdr rechaza el resto y sus
+atajos quedan sin efecto. Los scripts sí son multiplataforma (`side-files.mjs` busca yazi en la ruta de winget). Esta
 parte no está probada todavía en un Windows real.
 
 ## Créditos
