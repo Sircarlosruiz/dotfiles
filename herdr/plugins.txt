@@ -1,6 +1,8 @@
 # Plugins de herdr que instala install.mjs: <id> <origen para `herdr plugin install`>
 # La mayoria solo existen para macOS/Linux; en Windows herdr rechaza esos y sus
 # atajos quedan sin efecto. Plataformas segun el manifiesto de cada plugin.
+# Origen `tsk`: no viene de GitHub, lo registra `tsk setup herdr` (hace falta
+# tener tsk instalado, https://gettsk.sh).
 
 chmarax.herdr-nvim         ChmaraX/herdr-nvim                       # macos linux windows
 herdr-bar                  jeffarese/herdr-bar                      # macos linux windows
@@ -10,3 +12,6 @@ slara.tmdview              slara/terminal-markdown-renderer         # macos linu
 usagebar                   senna-lang/herdr-agent-usage             # macos linux
 vim-herdr-navigation       paulbkim-dev/vim-herdr-navigation        # macos linux
 shibayu36.equalize-panes   shibayu36/herdr-equalize-panes           # macos linux (perl)
+hhdebb.herdr-radar         hhdebb/herdr-radar                       # macos linux windows (node)
+herdr-sidebar              alexarthurs/herdr-sidebar/plugins/herdr-sidebar  # macos linux windows
+herdr-tsk                  tsk                                      # macos linux (tablero; windows sin atajos)

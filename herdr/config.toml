@@ -73,6 +73,8 @@ switch_tab = "prefix+1..9"
 new_worktree = "prefix+n"
 # prefix+d removes the current worktree (opens a confirmation).
 remove_worktree = "prefix+d"
+# prefix+Alt+g opens an existing worktree as a workspace (unset by default; from fazt).
+open_worktree = "prefix+alt+g"
 # prefix+shift+d closes the current workspace.
 close_workspace = "prefix+shift+d"
 
@@ -253,3 +255,55 @@ key = "prefix+shift+f"
 type = "shell"
 description = "Explorador de archivos a la derecha"
 command = '{{node}} "{{herdr_dir}}/scripts/side-files.mjs"'
+
+# Selector de sesiones que abre ya filtrando (fzf), con las de otras máquinas
+# (herdr machine list) al final. Atajo directo: les quita Ctrl+P a los panes
+# (historial de zsh y de Claude).
+[[keys.command]]
+key = "ctrl+p"
+type = "popup"
+description = "Ir a sesion"
+command = '{{node}} "{{herdr_dir}}/scripts/goto.mjs"'
+width = "70%"
+height = "50%"
+
+# --- tsk (gettsk.sh): tablero de tareas y captura rápida ---
+# El plugin lo registra `tsk setup herdr` (install.mjs lo corre si tsk está).
+[[keys.command]]
+key = "prefix+t"
+type = "plugin_action"
+command = "herdr-tsk.open-board"
+description = "tsk: tablero"
+
+[[keys.command]]
+key = "prefix+a"
+type = "plugin_action"
+command = "herdr-tsk.quick-capture"
+description = "tsk: captura rápida"
+
+# --- herdr-radar: estado de los agentes en el sidebar ---
+[[keys.command]]
+key = "prefix+shift+a"
+type = "plugin_action"
+command = "hhdebb.herdr-radar.view-flip"       # orden: activos <-> recientes
+description = "radar: activos / recientes"
+
+[[keys.command]]
+key = "prefix+comma"
+type = "plugin_action"
+command = "hhdebb.herdr-radar.settings"
+description = "radar: ajustes"
+
+# --- herdr-sidebar ---
+[[keys.command]]
+key = "prefix+shift+b"
+type = "plugin_action"
+command = "herdr-sidebar.open-sidebar"
+description = "toggle sidebar"
+
+# El bloque de abajo lo escribe herdr-radar (`configure`) y lo vuelve a poner si
+# se borra: se versiona tal cual para que --capture no lo vea como cambio.
+# >>> herdr-radar theme block
+[theme.custom]
+active_row_bg = "#b9cdf2"
+# <<< herdr-radar theme block

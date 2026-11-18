@@ -72,8 +72,13 @@ si los plugins instalados no coinciden con `plugins.txt`, que se edita a mano.
 | `prefix+=` | igualar el tamaño de los panes |
 | `Ctrl+Shift+U` / `Ctrl+Shift+M` | límites de uso / refrescar métricas |
 | `prefix+N` / `prefix+D` | nuevo worktree / quitar worktree |
+| `prefix+Alt+G` | abrir un worktree que ya existe |
 | `prefix+Shift+D` | cerrar espacio |
 | `prefix+E` / `prefix+Shift+E` | modo copia / editar scrollback en `$EDITOR` |
+| `Ctrl+P` | ir a una sesión con fzf, también las de otras máquinas (le quita `Ctrl+P` a los panes) |
+| `prefix+T` / `prefix+A` | tablero de tsk / captura rápida |
+| `prefix+Shift+A` / `prefix+,` | radar: activos ↔ recientes / ajustes |
+| `prefix+Shift+B` | mostrar u ocultar herdr-sidebar |
 
 ## Requisitos
 
@@ -81,15 +86,16 @@ si los plugins instalados no coinciden con `plugins.txt`, que se edita a mano.
 - `fzf`, `nvim`, `lazygit`, [`lazysql`](https://github.com/jorgerojas26/lazysql) y `yazi` para sus
   atajos (el instalador avisa de los que faltan)
 - Para compilar plugins: `bash`, `perl` (equalize-panes) y `cargo` (tmdview)
+- [tsk](https://gettsk.sh) para `herdr-tsk`: el instalador corre `tsk setup herdr`; sin tsk solo avisa
 
 ## Windows
 
-Solo `herdr-nvim` y `herdr-bar` soportan Windows; herdr rechaza el resto y sus atajos quedan sin
-efecto. Los scripts sí son multiplataforma (`side-files.mjs` busca yazi en la ruta de winget). Esta
+Solo `herdr-nvim`, `herdr-bar`, `herdr-radar` y `herdr-sidebar` soportan Windows; herdr rechaza el
+resto y sus atajos quedan sin efecto. Los scripts sí son multiplataforma (`side-files.mjs` busca yazi en la ruta de winget). Esta
 parte no está probada todavía en un Windows real.
 
 ## Créditos
 
-`lazysql-here.mjs`, `nvim-here.mjs`, `side-files.mjs` y `yazi-side/` vienen de
+`goto.mjs`, `lazysql-here.mjs`, `nvim-here.mjs`, `side-files.mjs` y `yazi-side/` vienen de
 [fazt/dotfiles](https://github.com/fazt/dotfiles/tree/master/herdr) (commit `cba21bb`), con
 cambios.

@@ -176,9 +176,17 @@ function syncPlugins() {
       console.log(`  = ${id}`);
       continue;
     }
+    // herdr-tsk no esta en GitHub: lo genera y registra el propio tsk.
+    if (source === 'tsk' && !which('tsk')) {
+      console.log(`  ! ${id}: falta tsk (https://gettsk.sh); instalalo y vuelve a correr esto`);
+      continue;
+    }
     console.log(`  + ${id} (${source})`);
     if (DRY) continue;
-    const r = spawnSync('herdr', ['plugin', 'install', source, ...(args.has('--yes') ? ['--yes'] : [])], {
+    const cmd = source === 'tsk'
+      ? ['tsk', ['setup', 'herdr']]
+      : ['herdr', ['plugin', 'install', source, ...(args.has('--yes') ? ['--yes'] : [])]];
+    const r = spawnSync(...cmd, {
       stdio: 'inherit',
       windowsHide: true,
     });
