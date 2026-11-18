@@ -8,3 +8,7 @@ vim.keymap.set(
   require("telescope.builtin").resume,
   { noremap = true, silent = true, desc = "Resume" }
 )
+
+-- vim-herdr-navigation: <C-h/j/k/l> entre splits de nvim y panes de herdr.
+-- Va aquí (después de los keymaps por defecto de LazyVim) para sobrescribir sus <C-h/j/k/l>.
+require("config.herdr-navigation")
