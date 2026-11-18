@@ -4,7 +4,6 @@
 # Origen `tsk`: no viene de GitHub, lo registra `tsk setup herdr` (hace falta
 # tener tsk instalado, https://gettsk.sh).
 
-chmarax.herdr-nvim         ChmaraX/herdr-nvim                       # macos linux windows
 herdr-bar                  jeffarese/herdr-bar                      # macos linux windows
 furkankly.zoetrope         furkankly/zoetrope/herdr-plugin          # macos linux
 herdr-lazygit              crokily/herdr-lazygit                    # macos linux

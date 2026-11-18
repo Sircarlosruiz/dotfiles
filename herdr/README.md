@@ -59,9 +59,7 @@ si los plugins instalados no coinciden con `plugins.txt`, que se edita a mano.
 | `prefix+1..9` | ir a la pestaña N |
 | `Alt+H/J/K/L` | moverse entre splits de nvim y panes de herdr |
 | `prefix+K` | barra de comandos (herdr-bar) |
-| `prefix+I` | nvim de herdr-nvim a pantalla completa |
-| `prefix+Shift+I` | nvim en el proyecto; en un pane de Claude, el del último archivo que editó |
-| `prefix+F` | abrir un archivo de la salida del agente |
+| `prefix+I` | nvim en el proyecto, a pantalla completa; en un pane de Claude, el del último archivo que editó |
 | `prefix+G` | lazygit a pantalla completa |
 | `prefix+Shift+G` | lazygit en su propia pestaña |
 | `prefix+Ctrl+G` | lazygit en popup |
@@ -89,8 +87,8 @@ si los plugins instalados no coinciden con `plugins.txt`, que se edita a mano.
 
 ## Windows
 
-Solo `herdr-nvim`, `herdr-bar` y `herdr-radar` soportan Windows; herdr rechaza el resto y sus
-atajos quedan sin efecto. Los scripts sí son multiplataforma (`side-files.mjs` busca yazi en la ruta de winget). Esta
+Solo `herdr-bar` y `herdr-radar` soportan Windows; herdr rechaza el resto y sus atajos quedan sin
+efecto. Los scripts sí son multiplataforma (`side-files.mjs` busca yazi en la ruta de winget). Esta
 parte no está probada todavía en un Windows real.
 
 ## Créditos

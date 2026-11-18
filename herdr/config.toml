@@ -144,23 +144,6 @@ type = "plugin_action"
 command = "herdr-bar.open"
 description = "command bar"
 
-# herdr-nvim: nvim por tab + picker de archivos tocados por el agente
-# (prefix+e es copy_mode y prefix+o es open_notification_target, por eso i / f)
-# prefix+i abre el nvim del plugin a pantalla completa (pane con zoom) en vez de
-# como split: full-window.mjs invoca chmarax.herdr-nvim.toggle y hace zoom.
-# La misma tecla lo cierra si tiene el foco.
-[[keys.command]]
-key = "prefix+i"
-type = "shell"
-description = "nvim a pantalla completa"
-command = '{{node}} "{{herdr_dir}}/scripts/full-window.mjs" nvim'
-
-[[keys.command]]
-key = "prefix+f"
-type = "plugin_action"
-command = "chmarax.herdr-nvim.pick-file"
-description = "open file from agent output"
-
 # usagebar (Agent Usage): panel de límites y refresco de métricas
 [[keys.command]]
 key = "ctrl+shift+u"
@@ -238,11 +221,11 @@ description = "lazysql en el proyecto"
 command = '{{node}} "{{herdr_dir}}/scripts/lazysql-here.mjs"'
 
 # nvim en el proyecto: en un pane de Claude, la raíz del repo del último archivo
-# que editó. prefix+shift+e es edit_scrollback, por eso shift+i (prefix+i es el
-# nvim de herdr-nvim). Se abre a pantalla completa: el script hace zoom sobre su
-# propio pane antes de arrancar nvim.
+# que editó. prefix+e es copy_mode, por eso prefix+i. Se abre a pantalla
+# completa: el script hace zoom sobre su propio pane antes de arrancar nvim, y
+# al salir de nvim el pane se cierra.
 [[keys.command]]
-key = "prefix+shift+i"
+key = "prefix+i"
 type = "pane"
 description = "nvim en el proyecto"
 command = '{{node}} "{{herdr_dir}}/scripts/nvim-here.mjs"'
