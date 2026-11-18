@@ -1,0 +1,90 @@
+# Config de zsh comun a todas las maquinas (macOS y Linux).
+#
+# ~/.zshrc solo la carga con `source` y guarda lo propio de cada maquina, como
+# el bloque de `conda init` o lo que agreguen los instaladores. Asi este
+# archivo no se ensucia con rutas de un equipo concreto.
+
+# --- Homebrew: el primero que exista (Apple Silicon, Intel o Linux) ----------
+# En una Mac Apple Silicon con un Homebrew Intel viejo en /usr/local, solo se
+# carga el nativo: el otro corre con Rosetta y sus binarios siguen en /usr/local/bin.
+for brew in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+  if [[ -x $brew ]]; then
+    eval "$($brew shellenv)"
+    break
+  fi
+done
+unset brew
+
+# --- PATH ----------------------------------------------------------------------
+# Antes de Oh My Zsh, para que sus plugins (uv, docker...) encuentren los comandos.
+# typeset -U quita duplicados; al final se descartan las carpetas que no existen,
+# asi la misma lista sirve en cualquier maquina.
+typeset -U path
+
+if [[ $OSTYPE == darwin* ]]; then
+  pnpm_home=$HOME/Library/pnpm
+else
+  pnpm_home=${XDG_DATA_HOME:-$HOME/.local/share}/pnpm
+fi
+[[ -d $pnpm_home ]] && export PNPM_HOME=$pnpm_home
+unset pnpm_home
+
+# nvm: cargar nvm.sh cuesta ~0.3 s por terminal. El bin de la version por
+# defecto entra al PATH directamente (ahi viven n8n, serverless...) y nvm se
+# carga la primera vez que se usa. Si el alias por defecto no es una version
+# (p. ej. "lts/*"), se carga al arrancar como siempre.
+export NVM_DIR=$HOME/.nvm
+nvm_bin=()
+if [[ -s $NVM_DIR/nvm.sh ]]; then
+  nvm_bin=($NVM_DIR/versions/node/v${$(<$NVM_DIR/alias/default 2>/dev/null)#v}*/bin(Nn/On[1]))
+  if (( $#nvm_bin )); then
+    nvm() {
+      unfunction nvm
+      source $NVM_DIR/nvm.sh
+      [[ -s $NVM_DIR/bash_completion ]] && source $NVM_DIR/bash_completion
+      nvm "$@"
+    }
+  else
+    source $NVM_DIR/nvm.sh
+    [[ -s $NVM_DIR/bash_completion ]] && source $NVM_DIR/bash_completion
+  fi
+fi
+
+# Orden = prioridad. Homebrew va despues de cargo, libpq y ~/.local/bin, y antes
+# que pnpm, nvm y lo que ya traia el PATH (conda, sistema).
+path=(
+  $HOME/.cargo/bin
+  ${HOMEBREW_PREFIX:+$HOMEBREW_PREFIX/opt/libpq/bin}  # psql sin instalar postgres
+  $HOME/.local/bin                                     # uv, claude, codebase-memory-mcp
+  ${HOMEBREW_PREFIX:+$HOMEBREW_PREFIX/bin}
+  ${HOMEBREW_PREFIX:+$HOMEBREW_PREFIX/sbin}
+  $PNPM_HOME
+  $nvm_bin
+  $path
+  $HOME/.console-ninja/.bin
+  # Al final a proposito: trae un "Python" (una libreria de AWS) que, como el
+  # disco de macOS no distingue mayusculas, tapaba al comando python.
+  /usr/local/aws-cli
+  /Applications/Obsidian.app/Contents/MacOS
+)
+path=(${^path}(N-/))
+unset nvm_bin
+
+# --- Oh My Zsh -------------------------------------------------------------------
+export ZSH=$HOME/.oh-my-zsh
+ZSH_THEME=half-life
+plugins=(git docker docker-compose gitignore uv screen themes)
+[[ -r $ZSH/oh-my-zsh.sh ]] && source $ZSH/oh-my-zsh.sh
+
+# --- Entorno -----------------------------------------------------------------------
+if (( $+commands[nvim] )); then
+  export EDITOR=nvim
+else
+  export EDITOR=vim
+fi
+
+# --- Alias ---------------------------------------------------------------------------
+alias k="kubectl"
+alias dc="docker compose"
+alias la="ls -la ."
+alias sd="npx specsmd@latest install"
