@@ -23,13 +23,10 @@ This repository contains my customized Neovim configuration based on LazyVim. Be
   - Windows (winget):
     - `winget install Neovim.Neovim Git.Git Python.Python.3.12 OpenJS.NodeJS`  
       (opcional: `winget install Microsoft.PowerShell` para `pwsh`)
-- Instala/copia esta configuración:
-  - Linux/macOS:
-    - Respaldar tu config actual: `mv ~/.config/nvim ~/.config/nvim.bak 2>/dev/null || true`
-    - Clonar tu repo: `git clone <URL_DE_TU_REPO> ~/.config/nvim`
-  - Windows (PowerShell):
-    - Respaldar: `Rename-Item "$env:LOCALAPPDATA\nvim" "$env:LOCALAPPDATA\nvim.bak" -ErrorAction SilentlyContinue`
-    - Clonar: `git clone <URL_DE_TU_REPO> "$env:LOCALAPPDATA\nvim"`
+- Instala esta configuración desde el repo dotfiles: `node nvim/install.mjs`
+  - Enlaza `~/.config/nvim` (Windows: `%LOCALAPPDATA%\nvim`, con una junction) a esta carpeta, así
+    los cambios y el `lazy-lock.json` que reescribe lazy.nvim caen directo en el repo.
+  - Si ya había una config, la mueve a `nvim.bak-dotfiles-<fecha>`. `--dry-run` muestra qué haría.
 - Primer arranque: ejecuta `nvim`. Se clonará `lazy.nvim` automáticamente y se instalarán los plugins. Revisa `:Lazy` y `:Mason` para el estado.
 
 Notas por sistema operativo:
@@ -56,13 +53,10 @@ Notas por sistema operativo:
   - Windows (winget):
     - `winget install Neovim.Neovim Git.Git Python.Python.3.12 OpenJS.NodeJS`  
       (optional: `winget install Microsoft.PowerShell` for `pwsh`)
-- Install/copy this config:
-  - Linux/macOS:
-    - Backup current: `mv ~/.config/nvim ~/.config/nvim.bak 2>/dev/null || true`
-    - Clone your repo: `git clone <YOUR_REPO_URL> ~/.config/nvim`
-  - Windows (PowerShell):
-    - Backup: `Rename-Item "$env:LOCALAPPDATA\nvim" "$env:LOCALAPPDATA\nvim.bak" -ErrorAction SilentlyContinue`
-    - Clone: `git clone <YOUR_REPO_URL> "$env:LOCALAPPDATA\nvim"`
+- Install this config from the dotfiles repo: `node nvim/install.mjs`
+  - Links `~/.config/nvim` (Windows: `%LOCALAPPDATA%\nvim`, as a junction) to this folder, so edits
+    and the `lazy-lock.json` that lazy.nvim rewrites land straight in the repo.
+  - An existing config is moved to `nvim.bak-dotfiles-<date>`. `--dry-run` shows what it would do.
 - First launch: run `nvim`. `lazy.nvim` will bootstrap and plugins will install. Check `:Lazy` and `:Mason` for status.
 
 OS notes:
