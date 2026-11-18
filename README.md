@@ -1,1 +1,26 @@
 # dotfiles
+
+Configuración personal para macOS, Linux y Windows. Cada carpeta es un programa con su propio
+instalador en node, el mismo en los tres sistemas, y el repo no guarda rutas de ninguna máquina.
+
+| Programa | Qué hay |
+| --- | --- |
+| [herdr](herdr/) | Gestor de terminales para agentes de IA: tema, atajos, scripts y plugins |
+| [Claude](claude/) | Claude Code: ajustes, status line y skills propias (`backlog`, `story`, `pair`) |
+| [git](git/) | Config global y ignore global; la identidad se queda en la máquina |
+| [zsh](zsh/) | Oh My Zsh, PATH ordenado y alias (macOS, Linux y WSL) |
+
+## Instalar
+
+```bash
+git clone <este repo> ~/dev/dotfiles
+cd ~/dev/dotfiles
+node herdr/install.mjs
+node claude/install.mjs
+node git/install.mjs
+node zsh/install.mjs
+```
+
+Cada instalador guarda lo que reemplaza como `*.bak-dotfiles-<fecha>` y acepta `--dry-run`. Los que
+copian archivos (herdr) o mezclan ajustes (claude, git) tienen además `--capture`, que trae al repo lo
+que se cambió en vivo.
