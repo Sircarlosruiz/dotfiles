@@ -1,0 +1,125 @@
+#!/usr/bin/env bash
+# Busca worktrees olvidados y ramas sin fusionar en todos tus repos.
+#
+# Los agentes (Claude Code, Codex...) dejan worktrees y ramas en cada repo que
+# tocan, y lazygit muestra un repo a la vez. Esto los recorre todos y lista solo
+# los que tienen algo pendiente.
+#
+# Uso: git-sweep [--json] [--prunable] [carpeta ...]
+#   --json      salida para maquinas (p. ej. una status line)
+#   --prunable  solo worktrees cuya carpeta ya no existe
+#
+# Carpetas: las que se pasen, o $GIT_SWEEP_ROOTS (separadas por :), o ~/dev,
+# ~/projects y ~/code. Busca repos hasta $GIT_SWEEP_DEPTH niveles (3) por
+# debajo, sin entrar en un repo ya encontrado, ni en carpetas ocultas o node_modules.
+#
+# Basado en scripts/git-sweep de github.com/fazt/dotfiles.
+
+json=0
+prunable_only=0
+roots=()
+max_depth="${GIT_SWEEP_DEPTH:-3}"
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --json)     json=1 ;;
+    --prunable) prunable_only=1 ;;
+    -h|--help)  sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *)          roots+=("$1") ;;
+  esac
+  shift
+done
+
+if [ ${#roots[@]} -eq 0 ]; then
+  if [ -n "$GIT_SWEEP_ROOTS" ]; then
+    IFS=':' read -ra roots <<< "$GIT_SWEEP_ROOTS"
+  else
+    roots=("$HOME/dev" "$HOME/projects" "$HOME/code")
+  fi
+fi
+
+# Repos bajo una carpeta. Solo cuenta los que tienen .git como carpeta: un
+# worktree tiene un archivo .git y ya aparece en el `worktree list` de su repo.
+find_repos() {
+  local dir="$1" depth="$2" sub
+  for sub in "$dir"/*/; do
+    sub="${sub%/}"
+    [ -d "$sub" ] || continue
+    case "${sub##*/}" in node_modules|vendor) continue ;; esac
+    if [ -d "$sub/.git" ]; then
+      printf '%s\n' "$sub"
+    elif [ "$depth" -gt 1 ]; then
+      find_repos "$sub" $((depth - 1))
+    fi
+  done
+}
+
+json_str() {
+  local s="${1//\\/\\\\}"
+  printf '"%s"' "${s//\"/\\\"}"
+}
+
+# --no-optional-locks: no tomar el index.lock de un repo donde un agente esta trabajando.
+g() { git --no-optional-locks -C "$repo" "$@" 2>/dev/null; }
+
+total_wt=0 total_prunable=0 total_unmerged=0 total_unpushed=0 repos=0
+rows=""
+
+for root in "${roots[@]}"; do
+  [ -d "$root" ] || continue
+  root="${root%/}"
+  while IFS= read -r repo; do
+    [ -n "$repo" ] || continue
+    name="${repo#"$root"/}"
+
+    wt_raw="$(g worktree list | tail -n +2)"
+    n_wt=$(printf '%s' "$wt_raw" | grep -c .)
+    n_prunable=$(printf '%s' "$wt_raw" | grep -c prunable)
+
+    # main o master, la que use este repo.
+    base=master
+    g rev-parse --verify --quiet main >/dev/null && base=main
+
+    unmerged_list="$(g branch --no-merged "$base" | sed 's/^[*+ ]*//')"
+    n_unmerged=$(printf '%s' "$unmerged_list" | grep -c .)
+
+    # Sin upstream y sin fusionar en la base: la unica copia esta en este disco.
+    # for-each-ref da nombre y upstream de una vez, sin un git por rama.
+    n_unpushed=0
+    while IFS='|' read -r br up; do
+      [ -n "$br" ] && [ "$br" != "$base" ] && [ -z "$up" ] || continue
+      printf '%s\n' "$unmerged_list" | grep -qxF "$br" && n_unpushed=$((n_unpushed + 1))
+    done <<< "$(g for-each-ref --format='%(refname:short)|%(upstream:short)' refs/heads)"
+
+    if [ "$prunable_only" -eq 1 ]; then
+      [ "$n_prunable" -gt 0 ] || continue
+    else
+      [ "$n_wt" -gt 0 ] || [ "$n_unmerged" -gt 0 ] || continue
+    fi
+
+    repos=$((repos + 1))
+    total_wt=$((total_wt + n_wt))
+    total_prunable=$((total_prunable + n_prunable))
+    total_unmerged=$((total_unmerged + n_unmerged))
+    total_unpushed=$((total_unpushed + n_unpushed))
+
+    if [ "$json" -eq 1 ]; then
+      rows="$rows{\"repo\":$(json_str "$name"),\"path\":$(json_str "$repo"),\"worktrees\":$n_wt,\"prunable\":$n_prunable,\"unmerged\":$n_unmerged,\"unpushed\":$n_unpushed},"
+    else
+      dirty=$(g status --porcelain | grep -c .)
+      printf '%-30s wt=%-3s huerfanos=%-3s sin-fusionar=%-3s sin-remoto=%-3s sucio=%s\n' \
+        "$name" "$n_wt" "$n_prunable" "$n_unmerged" "$n_unpushed" "$dirty"
+      [ -n "$wt_raw" ] && printf '%s\n' "$wt_raw" | sed 's/^/    /'
+    fi
+  done <<< "$(find_repos "$root" "$max_depth")"
+done
+
+if [ "$json" -eq 1 ]; then
+  printf '{"repos":%d,"worktrees":%d,"prunable":%d,"unmerged":%d,"unpushed":%d,"detail":[%s]}\n' \
+    "$repos" "$total_wt" "$total_prunable" "$total_unmerged" "$total_unpushed" "${rows%,}"
+else
+  [ "$repos" -gt 0 ] && echo
+  echo "$repos repos con pendientes: $total_wt worktrees ($total_prunable huerfanos), $total_unmerged ramas sin fusionar, $total_unpushed sin remoto"
+  [ "$total_prunable" -gt 0 ] && echo "limpiar huerfanos: git-sweep --prunable  y luego  git -C <repo> worktree prune"
+fi
+exit 0
