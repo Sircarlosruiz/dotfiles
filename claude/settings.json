@@ -34,13 +34,20 @@
     "notion@anthropic-plugin-directory": true,
     "finance@synced": false,
     "data@synced": false,
-    "engineering@synced": false
+    "engineering@synced": false,
+    "pstack@cursor-plugins": true
   },
   "extraKnownMarketplaces": {
     "better-claude": {
       "source": {
         "source": "github",
         "repo": "midudev/better-claude"
+      }
+    },
+    "cursor-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "cursor/plugins"
       }
     }
   },
