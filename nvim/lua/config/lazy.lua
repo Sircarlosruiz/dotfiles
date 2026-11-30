@@ -47,6 +47,11 @@ require("lazy").setup({
     -- Clone over HTTPS (works for public repos without auth). If any
     -- private repos are used, ensure a credential helper is configured.
     url_format = "https://github.com/%s.git",
+    -- lazy mata cada operación git a los 120 s por defecto. Un clon lento
+    -- (p. ej. opencode.nvim con --filter=blob:none) se cortaba justo antes de
+    -- acabar y lazy lo reintentaba sin fin, dejando colgado el arranque (y en
+    -- blanco el nvim headless del sidebar de herdr-nvim).
+    timeout = 600,
   },
   performance = {
     rtp = {
