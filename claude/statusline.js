@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Status line de Claude Code: carpeta (rama) | modelo | contexto%
+// Status line de Claude Code: carpeta (rama) | modelo | esfuerzo, cada uno con su icono
 // Colores del tema half-life de oh-my-zsh, para que combine con el prompt.
 //
 // Antes era un script de bash con jq; en node funciona igual en macOS, Linux y
@@ -14,6 +14,14 @@ const LIME = 118;
 const TURQUOISE = 81;
 const PURPLE = 135;
 const ORANGE = 166;
+
+// Glifos de Nerd Font: la terminal necesita una (p. ej. Hack Nerd Font).
+const ICON = {
+  folder: '\uf07b',
+  branch: '\ue0a0',
+  model: '\uf2db', // microchip
+  effort: '\uf0e4', // velocimetro
+};
 
 function git(dir, ...args) {
   const r = spawnSync('git', ['-C', dir, '--no-optional-locks', ...args], { encoding: 'utf8', windowsHide: true });
@@ -31,16 +39,16 @@ function isDir(dir) {
 function render(input) {
   const dir = input.workspace?.current_dir || input.cwd || '';
   const model = input.model?.display_name || '';
-  const used = input.context_window?.used_percentage;
+  const effort = input.effort?.level || ''; // No viene si el modelo no lo soporta.
 
-  let out = color(LIME, path.basename(dir || process.cwd()));
+  let out = color(LIME, `${ICON.folder} ${path.basename(dir || process.cwd())}`);
   if (dir && isDir(dir)) {
     // Rama, o el commit corto si el HEAD esta suelto.
     const branch = git(dir, 'symbolic-ref', '--short', '-q', 'HEAD') || git(dir, 'rev-parse', '--short', 'HEAD');
-    if (branch) out += ` ${color(TURQUOISE, `(${branch})`)}`;
+    if (branch) out += ` ${color(TURQUOISE, `(${ICON.branch} ${branch})`)}`;
   }
-  if (model) out += ` | ${color(PURPLE, model)}`;
-  if (used != null && used !== '') out += ` | ${color(ORANGE, `${Math.round(Number(used))}%`)}`;
+  if (model) out += ` | ${color(PURPLE, `${ICON.model} ${model}`)}`;
+  if (effort) out += ` | ${color(ORANGE, `${ICON.effort} ${effort}`)}`;
   return out;
 }
 

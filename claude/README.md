@@ -6,7 +6,7 @@ propias. Funciona igual en macOS, Linux y Windows.
 | Archivo | Qué es |
 | --- | --- |
 | `settings.json` | La parte portable de `~/.claude/settings.json`: modelo, idioma, permisos, plugins y marketplaces |
-| `statusline.js` | Status line: `carpeta (rama) \| modelo \| contexto%`, colores del tema half-life de oh-my-zsh |
+| `statusline.js` | Status line: `carpeta (rama) \| modelo \| esfuerzo` con iconos de Nerd Font, colores del tema half-life de oh-my-zsh |
 | `skills/` | Skills propias: `backlog`, `story` y `pair` |
 | `install.mjs` | Instalador en ambos sentidos |
 
@@ -52,8 +52,8 @@ claves nuevas, que se agregan a mano si se quieren versionar.
 
 ## Status line
 
-Antes era `~/.claude/statusline-command.sh` (bash + `jq`). Esta versión en node da exactamente la
-misma salida y no necesita `jq`, que en Windows casi nunca está. La rama sale de `git`, porque
+Antes era `~/.claude/statusline-command.sh` (bash + `jq`). Esta versión en node ya no muestra
+el porcentaje de contexto y no necesita `jq`, que en Windows casi nunca está. La rama sale de `git`, porque
 Claude Code no la manda en el JSON.
 
 Va con ruta absoluta de node en macOS/Linux, por si Claude Code se lanza desde una app sin el
@@ -62,7 +62,7 @@ shell POSIX (Git Bash en Windows) que se come las barras invertidas, y entonces 
 desaparece sin dar ningún error. Para depurarla:
 
 ```bash
-echo '{"workspace":{"current_dir":"'$PWD'"},"model":{"display_name":"Opus"}}' | node claude/statusline.js
+echo '{"workspace":{"current_dir":"'$PWD'"},"model":{"display_name":"Opus"},"effort":{"level":"high"}}' | node claude/statusline.js
 ```
 
 ## Skills
